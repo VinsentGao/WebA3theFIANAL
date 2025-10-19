@@ -1,0 +1,64 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <h1 class="nav-logo">❤️ Heart Charity</h1>
+    <ul class="nav-menu">
+      <li><a routerLink="/" class="nav-link active">Home</a></li>
+      <li><a routerLink="/search" class="nav-link">Search Events</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="main-content">
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Making the World Better with Love and Hope</h2>
+      <p>Join our charity events and make a difference for people in need</p>
+      <a routerLink="/search" class="cta-button">Explore Events</a>
+    </div>
+  </section>
+
+  <section class="organization-info">
+    <div class="container">
+      <h3>About Us</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Our Mission</h4>
+          <p>Helping underprivileged children and families create a better future. Raising funds through charity events to support education and medical projects.</p>
+        </div>
+        <div class="info-card">
+          <h4>Contact Us</h4>
+          <p>📧 contact@heartcharity.org<br>
+             📞 +61 2 1234 5678<br>
+             📍 Sydney, NSW 2000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="events-section">
+    <div class="container">
+      <h3>Upcoming Charity Events</h3>
+      <div *ngIf="loading" class="loading">Loading events...</div>
+      <div *ngIf="error" class="error">{{ error }}</div>
+      <div *ngIf="!loading && !error">
+        <div *ngIf="events.length === 0" class="no-results">
+          <h3>No upcoming events found</h3>
+          <p>Check back later for new charity events!</p>
+        </div>
+        <div *ngFor="let event of events" class="event-card">
+          <h3>{{ event.title }}</h3>
+          <p><strong>Date:</strong> {{ eventService.formatDate(event.event_date) }}</p>
+          <p><strong>Location:</strong> {{ event.location }}</p>
+          <p>{{ event.description }}</p>
+          <a [routerLink]="['/event', event.id]" class="btn">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2025 Heart Charity Foundation. All rights reserved.</p>
+  </div>
+</footer>

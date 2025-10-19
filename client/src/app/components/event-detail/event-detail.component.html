@@ -1,0 +1,71 @@
+<div class="container">
+  <div *ngIf="loading" class="loading">Loading event details...</div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="event && !loading && !error" class="event-details">
+    <div class="event-header">
+      <h2>{{ event.title }}</h2>
+      <div class="event-meta-details">
+        <p>📅 {{ eventService.formatDate(event.event_date) }} at {{ eventService.formatTime(event.event_time) }}</p>
+        <p>📍 {{ event.location }} {{ event.venue_details ? ' - ' + event.venue_details : '' }}</p>
+        <p>🏷️ {{ event.category_name || 'General' }} • Hosted by {{ event.organization_name || 'Heart Charity' }}</p>
+      </div>
+    </div>
+    
+    <div class="event-body">
+      <div class="event-description-full">
+        <h3>About This Event</h3>
+        <p>{{ event.full_description || event.description }}</p>
+        
+        <div *ngIf="event.venue_details">
+          <h3>Venue Details</h3>
+          <p>{{ event.venue_details }}</p>
+        </div>
+      </div>
+      
+      <div class="event-info-sidebar">
+        <div class="info-item">
+          <h4>📅 Date & Time</h4>
+          <p>{{ eventService.formatDate(event.event_date) }}<br>
+          {{ eventService.formatTime(event.event_time) }}</p>
+        </div>
+        
+        <div class="info-item">
+          <h4>📍 Location</h4>
+          <p>{{ event.location }}</p>
+        </div>
+        
+        <div class="info-item">
+          <h4>🎫 Ticket Information</h4>
+          <p><strong>{{ event.ticket_price > 0 ? eventService.formatCurrency(event.ticket_price) : 'Free Entry' }}</strong></p>
+        </div>
+        
+        <div *ngIf="event.fundraising_goal > 0" class="info-item">
+          <h4>💰 Fundraising Goal</h4>
+          <p><strong>{{ eventService.formatCurrency(event.current_progress) }} raised</strong><br>
+          of {{ eventService.formatCurrency(event.fundraising_goal) }} goal</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="eventService.calculateProgress(event.current_progress, event.fundraising_goal)"></div>
+          </div>
+          <p class="progress-text">{{ eventService.calculateProgress(event.current_progress, event.fundraising_goal) }}% funded</p>
+        </div>
+        
+        <button class="register-button" (click)="onRegisterClick()">
+          Register for Event
+        </button>
+
+        <div class="registrations-section">
+          <h4>🎟️ Recent Registrations ({{ event.registrations?.length || 0 }})</h4>
+          <div *ngFor="let reg of event.registrations?.slice(0, 5)" class="registration-item">
+            <strong>{{ reg.full_name }}</strong><br>
+            {{ reg.ticket_count }} ticket(s)<br>
+            <small>{{ reg.registration_date | date:'short' }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
