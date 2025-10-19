@@ -1,0 +1,157 @@
+<!-- src/app/components/event-create/event-create.html -->
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-header bg-white">
+          <h3>Create New Event</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="title" class="form-label">Event Title *</label>
+                <input type="text" class="form-control" id="title" formControlName="title" required>
+                @if (title?.invalid && title?.touched) {
+                  <div class="text-danger">
+                    Title is required
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="event_date" class="form-label">Event Date *</label>
+                <input type="date" class="form-control" id="event_date" formControlName="event_date" required>
+                @if (eventDate?.invalid && eventDate?.touched) {
+                  <div class="text-danger">
+                    Date is required
+                  </div>
+                }
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="event_time" class="form-label">Event Time</label>
+                <input type="time" class="form-control" id="event_time" formControlName="event_time">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="location" class="form-label">Location *</label>
+                <input type="text" class="form-control" id="location" formControlName="location" required>
+                @if (location?.invalid && location?.touched) {
+                  <div class="text-danger">
+                    Location is required
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="category_id" class="form-label">Category *</label>
+                <select class="form-select" id="category_id" formControlName="category_id" required>
+                  <option value="">Select Category</option>
+                  @for (category of categories; track category.id) {
+                    <option [value]="category.id">
+                      {{ category.name }}
+                    </option>
+                  }
+                </select>
+                @if (categoryId?.invalid && categoryId?.touched) {
+                  <div class="text-danger">
+                    Category is required
+                  </div>
+                }
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="organization_id" class="form-label">Organization *</label>
+                <select class="form-select" id="organization_id" formControlName="organization_id" required>
+                  <option value="">Select Organization</option>
+                  @for (org of organizations; track org.id) {
+                    <option [value]="org.id">
+                      {{ org.name }}
+                    </option>
+                  }
+                </select>
+                @if (organizationId?.invalid && organizationId?.touched) {
+                  <div class="text-danger">
+                    Organization is required
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="ticket_price" class="form-label">Ticket Price ($)</label>
+                <input type="number" class="form-control" id="ticket_price" formControlName="ticket_price" min="0" step="0.01">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="fundraising_goal" class="form-label">Fundraising Goal ($)</label>
+                <input type="number" class="form-control" id="fundraising_goal" formControlName="fundraising_goal" min="0" step="0.01">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="description" class="form-label">Short Description</label>
+                <textarea class="form-control" id="description" formControlName="description" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="full_description" class="form-label">Full Description</label>
+                <textarea class="form-control" id="full_description" formControlName="full_description" rows="5"></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="venue_details" class="form-label">Venue Details</label>
+                <textarea class="form-control" id="venue_details" formControlName="venue_details" rows="3"></textarea>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="is_active" class="form-label">Status</label>
+                <select class="form-select" id="is_active" formControlName="is_active">
+                  <option [value]="true">Active</option>
+                  <option [value]="false">Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12 mb-3">
+                <label for="image_url" class="form-label">Image URL</label>
+                <input type="url" class="form-control" id="image_url" formControlName="image_url">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="latitude" class="form-label">Latitude</label>
+                <input type="text" class="form-control" id="latitude" formControlName="latitude">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="longitude" class="form-label">Longitude</label>
+                <input type="text" class="form-control" id="longitude" formControlName="longitude">
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-secondary" routerLink="/events">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="eventForm.invalid">
+                Create Event
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

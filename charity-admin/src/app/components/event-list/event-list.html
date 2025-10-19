@@ -1,0 +1,52 @@
+<!-- src/app/components/event-list/event-list.html -->
+<div class="container">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="page-title">Events Management</h2>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12 d-flex justify-content-end">
+      <button class="btn btn-primary" routerLink="/events/create">
+        Add New Event
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    @if (events.length > 0) {
+      @for (event of events; track event.id) {
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">{{ event.title }}</h5>
+              <p class="card-text">
+                <small class="text-muted">
+                  {{ event.event_date | date:'mediumDate' }} at {{ event.event_time }}
+                </small>
+              </p>
+              <p class="card-text">{{ event.location }}</p>
+              <div class="d-flex align-items-center mb-3">
+                <span class="badge bg-secondary me-1">{{ event.category_name }}</span>
+                <span class="badge" [ngClass]="{'bg-success': event.is_active, 'bg-secondary': !event.is_active}">
+                  {{ event.is_active ? 'Active' : 'Inactive' }}
+                </span>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-outline-primary" [routerLink]="['/events', event.id]">View</button>
+                <button class="btn btn-outline-warning" [routerLink]="['/events', event.id, 'edit']">Edit</button>
+                <button class="btn btn-outline-danger" (click)="deleteEvent(event.id)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="col-12 text-center">
+        <p class="lead">No events found.</p>
+        <button class="btn btn-primary" routerLink="/events/create">Create your first event</button>
+      </div>
+    }
+  </div>
+</div>

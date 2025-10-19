@@ -1,0 +1,75 @@
+/* src/app/components/event-edit/event-edit.scss */
+.edit-event-container {
+  margin-top: 20px;
+}
+
+.event-form-card {
+  .card-header {
+    background-color: #d0dde9;
+    border-bottom: 2px solid #3c92e7;
+    padding: 15px 20px;
+    
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin: 0;
+    }
+  }
+  
+  .card-body {
+    padding: 25px;
+  }
+}
+
+.form-section {
+  margin-bottom: 20px;
+  
+  label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+  }
+  
+  .form-control,
+  .form-select {
+    border: 1px solid #e1e6eb;
+    border-radius: 6px;
+    padding: 0.6rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+    
+    &:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(246, 248, 250, 0.1);
+    }
+  }
+  
+  .text-danger {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    color: var(--danger-color);
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 30px;
+  
+  .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-actions {
+    flex-direction: column;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}

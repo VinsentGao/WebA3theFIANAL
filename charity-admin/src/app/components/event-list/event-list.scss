@@ -1,0 +1,95 @@
+/* src/app/components/event-list/event-list.scss */
+.events-management {
+  .page-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    padding-bottom: 15px;
+    border-bottom: 2px solid #dde0e2;
+  }
+
+  .add-event-btn {
+    margin-bottom: 25px;
+    text-align: right;
+  }
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.event-card {
+  .card-body {
+    padding: 20px;
+    
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .card-text {
+      margin-bottom: 8px;
+      color: #e5eaee;
+      font-size: 0.95rem;
+      
+      &:last-child {
+        margin-bottom: 15px;
+      }
+    }
+    
+    .badge {
+      margin-right: 8px;
+      margin-bottom: 5px;
+    }
+    
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+      
+      .btn {
+        flex: 1;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.85rem;
+      }
+    }
+  }
+}
+
+.no-events {
+  text-align: center;
+  padding: 60px 20px;
+  
+  .lead {
+    font-size: 1.5rem;
+    color: #cdd4da;
+    margin-bottom: 25px;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .event-card {
+    .btn-group {
+      flex-direction: column;
+      
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}
